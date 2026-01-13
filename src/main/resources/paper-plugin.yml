@@ -1,0 +1,20 @@
+name: TABsk
+version: $version
+api-version: 1.21.11
+
+main: net.strokkur.tabsk.TabSkPlugin
+
+description: A Skript addon for interfacing with the TAB API
+author: Strokkur24
+
+dependencies:
+  server:
+    TAB:
+      load: BEFORE
+      join-classpath: true
+      required: true
+
+    Skript:
+      load: BEFORE
+      join-classpath: true
+      required: true

@@ -1,0 +1,39 @@
+plugins {
+  id("java-library")
+  alias(libs.plugins.run.paper)
+}
+
+repositories {
+  maven("https://repo.papermc.io/repository/maven-public/")
+  maven("https://repo.skriptlang.org/releases")
+  maven("https://jitpack.io")
+}
+
+dependencies {
+  compileOnly(libs.paper.api)
+  compileOnly(libs.tab.api)
+  compileOnly(libs.skript)
+}
+
+java {
+  toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks {
+  runServer {
+    minecraftVersion(libs.versions.minecraft.get())
+    jvmArgs("-Xmx2G", "-Xms2G", "-Dcom.mojang.eula.agree=true")
+
+    downloadPlugins {
+      modrinth("tab-was-taken", "5.4.0")
+      github("SkriptLang", "Skript", "2.14.0-pre2", "Skript-2.14.0-pre2.jar")
+    }
+  }
+
+  processResources {
+    val properties = mapOf("version" to version)
+    filesMatching("paper-plugin.yml") {
+      expand(properties)
+    }
+  }
+}
