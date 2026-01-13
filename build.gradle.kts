@@ -6,7 +6,11 @@ plugins {
 repositories {
   maven("https://repo.papermc.io/repository/maven-public/")
   maven("https://repo.skriptlang.org/releases")
-  maven("https://jitpack.io")
+  maven("https://jitpack.io") {
+    mavenContent {
+      includeModule(libs.tab.api.get().group, libs.tab.api.get().module.name)
+    }
+  }
 }
 
 dependencies {
