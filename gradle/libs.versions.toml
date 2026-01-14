@@ -7,6 +7,7 @@ skript = "2.14.0-pre2"
 tab = "5.4.0"
 
 run-task = "3.0.2"
+spotless = "8.1.0"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
@@ -15,3 +16,4 @@ tab-api = { module = "com.github.NEZNAMY:TAB-API", version.ref = "tab" }
 
 [plugins]
 run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-task" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

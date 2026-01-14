@@ -1,6 +1,7 @@
 plugins {
   id("java-library")
   alias(libs.plugins.run.paper)
+  alias(libs.plugins.spotless)
 }
 
 repositories {
@@ -21,6 +22,15 @@ dependencies {
 
 java {
   toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+spotless {
+  java {
+    leadingTabsToSpaces(2)
+    removeUnusedImports()
+    forbidWildcardImports()
+    licenseHeaderFile(rootDir.resolve("HEADER"))
+  }
 }
 
 tasks {
