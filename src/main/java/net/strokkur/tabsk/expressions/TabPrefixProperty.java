@@ -23,7 +23,6 @@ import ch.njol.skript.doc.Name;
 import ch.njol.skript.doc.Since;
 import ch.njol.skript.expressions.base.PropertyExpression;
 import me.neznamy.tab.api.TabPlayer;
-import me.neznamy.tab.api.tablist.TabListFormatManager;
 import org.jspecify.annotations.Nullable;
 import org.skriptlang.skript.docs.Origin;
 import org.skriptlang.skript.registration.SyntaxRegistry;
@@ -31,8 +30,8 @@ import org.skriptlang.skript.registration.SyntaxRegistry;
 @Name("TAB - Prefix")
 @Description("Get/set the TAB prefix of a player.")
 @Examples({
-  "set {_name} to TAB prefix of player",
-  "set {_name} to player's TAB prefix",
+  "set {_prefix} to TAB prefix of player",
+  "set {_prefix} to player's TAB prefix",
   "set TAB prefix of player to \"&a%{_pname}%\"",
   "set player's TAB prefix to \"<gradient:red:gold:%{_pname}%\""
 })
@@ -50,8 +49,8 @@ public class TabPrefixProperty extends AbstractTabProperty {
   }
 
   @Override
-  protected @Nullable String get(final TabListFormatManager manager, final TabPlayer player) {
-    return manager.getCustomPrefix(player);
+  protected @Nullable String get(final TabPlayer player) {
+    return tabListManager.getCustomPrefix(player);
   }
 
   @Override
@@ -60,8 +59,8 @@ public class TabPrefixProperty extends AbstractTabProperty {
   }
 
   @Override
-  protected void set(final TabListFormatManager manager, final TabPlayer player, final @Nullable String value) {
-    manager.setPrefix(player, value);
+  protected void set(final TabPlayer player, final @Nullable String value) {
+    tabListManager.setPrefix(player, value);
   }
 
   @Override

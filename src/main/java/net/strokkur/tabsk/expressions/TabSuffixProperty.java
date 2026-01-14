@@ -23,18 +23,17 @@ import ch.njol.skript.doc.Name;
 import ch.njol.skript.doc.Since;
 import ch.njol.skript.expressions.base.PropertyExpression;
 import me.neznamy.tab.api.TabPlayer;
-import me.neznamy.tab.api.tablist.TabListFormatManager;
 import org.jspecify.annotations.Nullable;
 import org.skriptlang.skript.docs.Origin;
 import org.skriptlang.skript.registration.SyntaxRegistry;
 
-@Name("TAB - Name")
+@Name("TAB - Suffix")
 @Description("Get/set the TAB suffix of a player.")
 @Examples({
-  "set {_name} to TAB suffix of player",
-  "set {_name} to player's TAB suffix",
-  "set TAB suffix of player to \"&a%{_pname}%\"",
-  "set player's TAB suffix to \"<gradient:red:gold:%{_pname}%\""
+  "set {_suffix} to TAB suffix of player",
+  "set {_suffix} to player's TAB suffix",
+  "set TAB suffix of player to \"&a%{_psuffix}%\"",
+  "set player's TAB suffix to \"<gradient:red:gold:%{_psuffix}%\""
 })
 @Since("0.0.1")
 public class TabSuffixProperty extends AbstractTabProperty {
@@ -50,8 +49,8 @@ public class TabSuffixProperty extends AbstractTabProperty {
   }
 
   @Override
-  protected @Nullable String get(final TabListFormatManager manager, final TabPlayer player) {
-    return manager.getCustomSuffix(player);
+  protected @Nullable String get(final TabPlayer player) {
+    return tabListManager.getCustomSuffix(player);
   }
 
   @Override
@@ -60,8 +59,8 @@ public class TabSuffixProperty extends AbstractTabProperty {
   }
 
   @Override
-  protected void set(final TabListFormatManager manager, final TabPlayer player, final @Nullable String value) {
-    manager.setSuffix(player, value);
+  protected void set(final TabPlayer player, final @Nullable String value) {
+    tabListManager.setSuffix(player, value);
   }
 
   @Override

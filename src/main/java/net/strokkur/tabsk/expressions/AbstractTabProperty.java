@@ -25,6 +25,7 @@ import ch.njol.util.Kleenean;
 import ch.njol.util.coll.CollectionUtils;
 import me.neznamy.tab.api.TabAPI;
 import me.neznamy.tab.api.TabPlayer;
+import me.neznamy.tab.api.nametag.NameTagManager;
 import me.neznamy.tab.api.tablist.TabListFormatManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -37,11 +38,14 @@ import java.util.Optional;
 
 abstract class AbstractTabProperty extends SimpleExpression<String> {
   private @MonotonicNonNull Expression<Player> player;
-  private final TabListFormatManager manager = Objects.requireNonNull(TabAPI.getInstance().getTabListFormatManager());
+  protected final TabListFormatManager tabListManager = Objects.requireNonNull(TabAPI.getInstance().getTabListFormatManager());
+  protected final NameTagManager nameTagManager = Objects.requireNonNull(TabAPI.getInstance().getNameTagManager());
 
-  protected abstract @Nullable String get(final TabListFormatManager manager, final TabPlayer player);
+  protected abstract @Nullable String get(final TabPlayer player);
+
   protected abstract String getDefault(final TabPlayer player);
-  protected abstract void set(final TabListFormatManager manager, final TabPlayer player, final @Nullable String value);
+
+  protected abstract void set(final TabPlayer player, final @Nullable String value);
 
   protected abstract String expression();
 
@@ -56,7 +60,7 @@ abstract class AbstractTabProperty extends SimpleExpression<String> {
     return Arrays.stream(this.player.getArray(event))
       .map(p -> TabAPI.getInstance().getPlayer(p.getUniqueId()))
       .filter(Objects::nonNull)
-      .map(p -> Optional.ofNullable(this.get(manager, p)).orElse(this.getDefault(p)))
+      .map(p -> Optional.ofNullable(this.get(p)).orElse(this.getDefault(p)))
       .toArray(String[]::new);
   }
 
@@ -74,7 +78,7 @@ abstract class AbstractTabProperty extends SimpleExpression<String> {
     Arrays.stream(this.player.getArray(event))
       .map(p -> TabAPI.getInstance().getPlayer(p.getUniqueId()))
       .filter(Objects::nonNull)
-      .forEach(p -> this.set(manager, p, name));
+      .forEach(p -> this.set(p, name));
   }
 
   @Override

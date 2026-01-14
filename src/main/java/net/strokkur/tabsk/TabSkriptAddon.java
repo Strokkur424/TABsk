@@ -20,10 +20,14 @@ package net.strokkur.tabsk;
 import net.strokkur.tabsk.expressions.TabNameProperty;
 import net.strokkur.tabsk.expressions.TabPrefixProperty;
 import net.strokkur.tabsk.expressions.TabSuffixProperty;
+import net.strokkur.tabsk.expressions.TabTagPrefixProperty;
+import net.strokkur.tabsk.expressions.TabTagSuffixProperty;
 import org.skriptlang.skript.addon.AddonModule;
 import org.skriptlang.skript.addon.SkriptAddon;
 import org.skriptlang.skript.docs.Origin;
 import org.skriptlang.skript.registration.SyntaxRegistry;
+
+import java.util.function.BiConsumer;
 
 class TabSkriptAddon implements AddonModule {
   private final TabSkPlugin plugin;
@@ -38,12 +42,17 @@ class TabSkriptAddon implements AddonModule {
     final Origin origin = AddonModule.origin(addon, this);
 
     this.plugin.infoMm("Registering properties:");
-    this.plugin.infoMm("- TAB name");
-    TabNameProperty.register(registry, origin);
-    this.plugin.infoMm("- TAB prefix");
-    TabPrefixProperty.register(registry, origin);
-    this.plugin.infoMm("- TAB suffix");
-    TabSuffixProperty.register(registry, origin);
+
+    this.register("name", TabNameProperty::register, registry, origin);
+    this.register("prefix", TabPrefixProperty::register, registry, origin);
+    this.register("suffix", TabSuffixProperty::register, registry, origin);
+    this.register("tag prefix", TabTagPrefixProperty::register, registry, origin);
+    this.register("tag suffix", TabTagSuffixProperty::register, registry, origin);
+  }
+
+  private void register(final String name, final BiConsumer<SyntaxRegistry, Origin> register, final SyntaxRegistry registry, final Origin origin) {
+    this.plugin.infoMm("- TAB " + name);
+    register.accept(registry, origin);
   }
 
   @Override
