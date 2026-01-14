@@ -1,6 +1,6 @@
 name: TABsk
 version: $version
-api-version: 1.21.11
+api-version: $apiVersion
 
 main: net.strokkur.tabsk.TabSkPlugin
 

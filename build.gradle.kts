@@ -35,7 +35,10 @@ tasks {
   }
 
   processResources {
-    val properties = mapOf("version" to version)
+    val properties = mapOf(
+      "version" to version,
+      "apiVersion" to libs.versions.paper.api.get()
+    )
     filesMatching("paper-plugin.yml") {
       expand(properties)
     }

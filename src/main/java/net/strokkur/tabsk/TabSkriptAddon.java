@@ -1,0 +1,29 @@
+package net.strokkur.tabsk;
+
+import net.strokkur.tabsk.expressions.TabNameExpr;
+import org.skriptlang.skript.addon.AddonModule;
+import org.skriptlang.skript.addon.SkriptAddon;
+import org.skriptlang.skript.docs.Origin;
+import org.skriptlang.skript.registration.SyntaxRegistry;
+
+class TabSkriptAddon implements AddonModule {
+  private final TabSkPlugin plugin;
+
+  public TabSkriptAddon(final TabSkPlugin plugin) {
+    this.plugin = plugin;
+  }
+
+  @Override
+  public void load(final SkriptAddon addon) {
+    final SyntaxRegistry registry = addon.syntaxRegistry();
+    final Origin origin = AddonModule.origin(addon, this);
+
+    this.plugin.infoMm("- TAB name");
+    TabNameExpr.register(registry, origin);
+  }
+
+  @Override
+  public String name() {
+    return "TAB properties";
+  }
+}
