@@ -1,6 +1,8 @@
 package net.strokkur.tabsk;
 
-import net.strokkur.tabsk.expressions.TabNameExpr;
+import net.strokkur.tabsk.expressions.TabNameProperty;
+import net.strokkur.tabsk.expressions.TabPrefixProperty;
+import net.strokkur.tabsk.expressions.TabSuffixProperty;
 import org.skriptlang.skript.addon.AddonModule;
 import org.skriptlang.skript.addon.SkriptAddon;
 import org.skriptlang.skript.docs.Origin;
@@ -18,8 +20,13 @@ class TabSkriptAddon implements AddonModule {
     final SyntaxRegistry registry = addon.syntaxRegistry();
     final Origin origin = AddonModule.origin(addon, this);
 
+    this.plugin.infoMm("Registering properties:");
     this.plugin.infoMm("- TAB name");
-    TabNameExpr.register(registry, origin);
+    TabNameProperty.register(registry, origin);
+    this.plugin.infoMm("- TAB prefix");
+    TabPrefixProperty.register(registry, origin);
+    this.plugin.infoMm("- TAB suffix");
+    TabSuffixProperty.register(registry, origin);
   }
 
   @Override
