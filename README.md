@@ -24,6 +24,8 @@ TABsk adds the following properties to the player object:
 - `TAB name` -- The custom name of a player
 - `TAB prefix` -- The custom prefix of a player
 - `TAB suffix` -- The custom suffix of a player
+- `TAB tag prefix` -- The custom tag prefix of a player
+- `TAB tag suffix` -- The custom tag suffix of a player
 
 ## 🍄 Example usage:
 
@@ -45,4 +47,16 @@ command /setplayersuffix <text>:
     set player's TAB suffix to " %arg-text%"
     set {_name} to player's TAB suffix
     send "Set the suffix to: %{_name}%"
+
+command /setplayertagprefix <text>:
+  trigger:
+    set player's TAB tag prefix to "%arg-text% "
+    set {_name} to player's TAB tag prefix
+    send "Set the tag prefix to: %{_name}%"
+
+command /setplayertagsuffix <text>:
+  trigger:
+    set player's TAB tag suffix to " %arg-text%"
+    set {_name} to player's TAB tag suffix
+    send "Set the tag suffix to: %{_name}%"
 ```
