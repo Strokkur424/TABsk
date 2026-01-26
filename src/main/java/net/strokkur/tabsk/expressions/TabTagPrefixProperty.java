@@ -50,7 +50,7 @@ public class TabTagPrefixProperty extends AbstractTabProperty {
 
   @Override
   protected @Nullable String get(final TabPlayer player) {
-    return nameTagManager.getCustomPrefix(player);
+    return nameTagManager().getCustomPrefix(player);
   }
 
   @Override
@@ -60,7 +60,7 @@ public class TabTagPrefixProperty extends AbstractTabProperty {
 
   @Override
   protected void set(final TabPlayer player, final @Nullable String value) {
-    nameTagManager.setPrefix(player, value);
+    nameTagManager().setPrefix(player, value);
   }
 
   @Override

@@ -50,7 +50,7 @@ public class TabSuffixProperty extends AbstractTabProperty {
 
   @Override
   protected @Nullable String get(final TabPlayer player) {
-    return tabListManager.getCustomSuffix(player);
+    return tabListManager().getCustomSuffix(player);
   }
 
   @Override
@@ -60,7 +60,7 @@ public class TabSuffixProperty extends AbstractTabProperty {
 
   @Override
   protected void set(final TabPlayer player, final @Nullable String value) {
-    tabListManager.setSuffix(player, value);
+    tabListManager().setSuffix(player, value);
   }
 
   @Override

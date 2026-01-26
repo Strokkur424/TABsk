@@ -38,8 +38,14 @@ import java.util.Optional;
 
 abstract class AbstractTabProperty extends SimpleExpression<String> {
   private @MonotonicNonNull Expression<Player> player;
-  protected final TabListFormatManager tabListManager = Objects.requireNonNull(TabAPI.getInstance().getTabListFormatManager());
-  protected final NameTagManager nameTagManager = Objects.requireNonNull(TabAPI.getInstance().getNameTagManager());
+
+  protected TabListFormatManager tabListManager() {
+    return Objects.requireNonNull(TabAPI.getInstance().getTabListFormatManager());
+  }
+
+  protected NameTagManager nameTagManager() {
+    return Objects.requireNonNull(TabAPI.getInstance().getNameTagManager());
+  }
 
   protected abstract @Nullable String get(final TabPlayer player);
 

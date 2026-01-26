@@ -50,7 +50,7 @@ public class TabNameProperty extends AbstractTabProperty {
 
   @Override
   protected @Nullable String get(final TabPlayer player) {
-    return tabListManager.getCustomName(player);
+    return tabListManager().getCustomName(player);
   }
 
   @Override
@@ -60,7 +60,7 @@ public class TabNameProperty extends AbstractTabProperty {
 
   @Override
   protected void set(final TabPlayer player, final @Nullable String value) {
-    tabListManager.setName(player, value);
+    tabListManager().setName(player, value);
   }
 
   @Override
